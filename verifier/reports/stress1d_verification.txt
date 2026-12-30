@@ -1,0 +1,77 @@
+
+============================================================
+FRAUD MONITORING VERIFICATION
+Run: stress1d
+============================================================
+
+Loading Iceberg table: fraud.monitoring.transaction_decisions_stress1d
+
+Loading Iceberg table: fraud.monitoring.account_risk_alerts_stress1d
+Saved Iceberg table snapshot to: tables/fraud.monitoring.transaction_decisions_stress1d.csv
+Saved Iceberg table snapshot to: tables/fraud.monitoring.account_risk_alerts_stress1d.csv
+
+============================================================
+TRANSACTION DECISIONS
+============================================================
+
+Checking required columns: TRANSACTION DECISIONS
+COLUMN VALIDATION: PASS
+Ignored columns (not compared): ['evaluated_at']
+
+COLUMN-WISE MISMATCH ANALYSIS
+
+Expected rows          : 1990
+Actual rows            : 1983
+Missing keys           : 7
+Unexpected keys        : 0
+Expected duplicate keys: 0
+Actual duplicate keys  : 0
+Incorrect rows         : 7
+Extra rows             : 0
+
+Sample missing keys:
+  ('TXN0001984',)
+  ('TXN0001985',)
+  ('TXN0001986',)
+  ('TXN0001987',)
+  ('TXN0001988',)
+
+Sample expected rows not matched:
+  ('TXN0001984', '5704150570', '6910363366', '2026-10-27T15:57:37.000000Z', '5100', 'INR', False, False, False, False, '0', False, 'APPROVE', '[]')
+  ('TXN0001985', '5430598847', '9792343406', '2026-10-27T15:57:40.000000Z', '234.34', 'INR', False, False, False, False, '0', False, 'APPROVE', '[]')
+  ('TXN0001986', '5702654688', '9413663472', '2026-10-27T15:57:51.000000Z', '1238.41', 'INR', False, False, False, False, '0', False, 'APPROVE', '[]')
+  ('TXN0001987', '5910223960', '6477636853', '2026-10-27T15:57:52.000000Z', '3500', 'INR', False, False, False, False, '0', False, 'APPROVE', '[]')
+  ('TXN0001988', '5382846413', '9900979098', '2026-10-27T15:58:24.000000Z', '3238.94', 'INR', False, False, False, False, '0', False, 'APPROVE', '[]')
+
+RESULT: FAIL
+
+============================================================
+ACCOUNT RISK ALERTS
+============================================================
+
+Checking required columns: ACCOUNT RISK ALERTS
+COLUMN VALIDATION: PASS
+Ignored columns (not compared): ['explanation']
+
+COLUMN-WISE MISMATCH ANALYSIS
+
+Expected rows          : 129
+Actual rows            : 129
+Missing keys           : 0
+Unexpected keys        : 0
+Expected duplicate keys: 0
+Actual duplicate keys  : 0
+Incorrect rows         : 0
+Extra rows             : 0
+
+RESULT: PASS
+
+============================================================
+FRAUD MONITORING VERIFICATION REPORT
+============================================================
+Run: stress1d
+Transaction verification: FAIL
+Alert verification: PASS
+FINAL RESULT: FAIL
+
+Full report saved to: reports/stress1d_verification.txt

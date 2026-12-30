@@ -1,0 +1,43 @@
+0. Configuration setup - run this in terminal
+SPARK_MASTER_HOST=10.160.241.184 (bc the spark-env.sh isn't registering this for some reason)
+
+1. Join the spark cluster. VM2 is the master
+$SPARK_HOME/sbin/start-worker.sh spark://$SPARK_MASTER_HOST:7077 #VM2's ZeroTier IP, 7077 is default comms port for master comms
+Note: to stop the worker: $SPARK_HOME/sbin/stop-worker.sh
+
+2. Check if you've joined the cluster properly. 
+http://:$SPARK_MASTER_HOST:8080 (master UI), http://$SPARK_MASTER_HOST:8082 (worker UI)
+You should see VM3 appear in the worker section of the Master UI.
+
+3. Run the verifier (this is the command for run1 specifically, change the name after the --run flag for future runs to avoid overwriting data, as well as the extensions for the files given to --actual-decisions and --actual-alerts so it reads the correct run's data). The configurations for the app (--conf flag items) created are set inside the verify.py file instead of in this command.
+cd ~/BD/final-project/verifier
+/opt/spark/bin/spark-submit \
+--master local[*] \
+--conf spark.pyspark.driver.python=/home/pes2ug24cs437/BD/final-project/verifier/bin/python \
+--conf spark.pyspark.python=/home/pes2ug24cs437/BD/final-project/verifier/bin/python \
+--packages org.apache.iceberg:iceberg-spark-runtime-3.3_2.12:1.8.1 \
+verify.py \
+--run run1 \
+--expected-decisions ./ground_truth/ground_truth_transaction_decisions.csv \
+--expected-alerts ./ground_truth/ground_truth_account_risk_alerts.csv \
+--actual-decisions fraud.monitoring.transaction_decisions_run1 \
+--actual-alerts fraud.monitoring.account_risk_alerts_run1
+
+4. Experiment 1: stopping a Spark worker
+pkill -9 -f CoarseGrainedExecutorBackend
+VM2 will stop the worker. This is to test if Spark recovers. 
+For VM3: Check jps before vs. after the worker was stopped. Expected behavior:
+- worker is there
+- worker disappears when stopped
+- worker appears again after some time
+
+Run verifier again after the experiment is finished.
+
+5. Experiment 2: Stopping the Spark Master and Driver and seeing if it can resume from a checkpoint (stored in HDFS).
+VM3 doesn't have to do much, it just has to make sure HDFS is online and the Spark worker is running.
+
+Run verifier again after the experiment is finished.
+
+6. Experiment 3 and 4: again not much, just make sure all your systems are up (spark worker, HDFS, the checkpoints in HDFS). Run the verifier again after both experiments.
+
+

@@ -1,0 +1,45 @@
+1. SPARK DEFAULTS: in /opt/spark/conf/spark-env.sh 
+worker port: random
+web UI port: 8081
+master UI port: 8080
+master communication port: 7077
+
+What to add:
+SPARK_MASTER_HOST=10.160.241.184 (VM2)
+SPARK_LOCAL_IP=10.160.241.234
+
+2. HADOOP
+In /opt/hadoop/etc/hadoop/hdfs-site.xml, added this property:
+<property>
+  <name>dfs.namenode.http-address</name>
+  <value>0.0.0.0:9870</value>
+</property>
+In /opt/hadoop/etc/hadoop/core-site.xml, changed this property to this:
+  <property>
+    <name>fs.defaultFS</name>
+    <value>hdfs://10.160.241.234:9000</value>
+  </property>
+The IP given was localhost, now it is VM3's ZeroTier IP.
+
+Granted permissions for everyone to read and write into directories
+hdfs dfs -chmod 777 /checkpoints
+hdfs dfs -chmod -R 777 /warehouse
+
+This tells the namenode to listen to requests on all channels, not just localhost.
+
+3. Hosts in /etc/hosts: Add each VM's corresponding ZeroTier IP
+10.160.241.77   vm1
+10.160.241.184  vm2
+10.160.241.234  vm3
+10.160.241.41   vm4
+Command to check if the hosts resolve properly:
+getent hosts vm1
+
+3. Virtual environment setup for the verifier folder
+python3.10 -m venv verifier
+cd verifier
+source bin/activate
+python -m pip install numpy==1.26.4 pandas==1.5.3 pyarrow==10.0.1 #these are the versions compatible with spark 3.3.4
+
+4. Firewall permissions - allowing all connections from ZeroTier
+sudo ufw allow in on ztdhga5eui

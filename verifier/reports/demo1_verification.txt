@@ -1,0 +1,63 @@
+
+============================================================
+FRAUD MONITORING VERIFICATION
+Run: demo1
+============================================================
+
+Loading Iceberg table: fraud.monitoring.transaction_decisions_demo1
+
+Loading Iceberg table: fraud.monitoring.account_risk_alerts_demo1
+Saved Iceberg table snapshot to: tables/fraud.monitoring.transaction_decisions_demo1.csv
+Saved Iceberg table snapshot to: tables/fraud.monitoring.account_risk_alerts_demo1.csv
+
+============================================================
+TRANSACTION DECISIONS
+============================================================
+
+Checking required columns: TRANSACTION DECISIONS
+COLUMN VALIDATION: PASS
+Ignored columns (not compared): ['evaluated_at']
+
+COLUMN-WISE MISMATCH ANALYSIS
+
+Expected rows          : 1990
+Actual rows            : 1990
+Missing keys           : 0
+Unexpected keys        : 0
+Expected duplicate keys: 0
+Actual duplicate keys  : 0
+Incorrect rows         : 0
+Extra rows             : 0
+
+RESULT: PASS
+
+============================================================
+ACCOUNT RISK ALERTS
+============================================================
+
+Checking required columns: ACCOUNT RISK ALERTS
+COLUMN VALIDATION: PASS
+Ignored columns (not compared): ['explanation']
+
+COLUMN-WISE MISMATCH ANALYSIS
+
+Expected rows          : 129
+Actual rows            : 129
+Missing keys           : 0
+Unexpected keys        : 0
+Expected duplicate keys: 0
+Actual duplicate keys  : 0
+Incorrect rows         : 0
+Extra rows             : 0
+
+RESULT: PASS
+
+============================================================
+FRAUD MONITORING VERIFICATION REPORT
+============================================================
+Run: demo1
+Transaction verification: PASS
+Alert verification: PASS
+FINAL RESULT: PASS
+
+Full report saved to: reports/demo1_verification.txt
